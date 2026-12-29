@@ -110,20 +110,24 @@ body{background:radial-gradient(90% 70% at 50% 38%,#33241a 0%,#14100d 72%);color
 .cv.ob{background-image:url(cover-back.jpg);border-radius:7px 2px 2px 7px;box-shadow:0 30px 60px rgba(0,0,0,.6)}
 .cv.if{background-image:url(inner-front.jpg)}
 .cv.ib{background-image:url(inner-back.jpg)}
-.cv.ib::before{content:"";position:absolute;left:0;top:0;bottom:0;width:calc(var(--u)*7);background:linear-gradient(90deg,rgba(0,0,0,.5),rgba(255,230,190,.10) 40%,rgba(0,0,0,.3) 92%,rgba(0,0,0,.45))}
-.cv.if::before{content:"";position:absolute;right:0;top:0;bottom:0;width:calc(var(--u)*7);background:linear-gradient(270deg,rgba(0,0,0,.5),rgba(255,230,190,.10) 40%,rgba(0,0,0,.3) 92%,rgba(0,0,0,.45))}
 .sig{position:absolute;left:0;right:0;top:86.6%;transform:translateY(-50%);text-align:center;font-family:var(--script);font-size:calc(var(--u)*7.2);line-height:1;color:#2a120a;opacity:.9;mix-blend-mode:multiply;text-shadow:0 1px 0 rgba(255,200,160,.22),0 -1px 1px rgba(0,0,0,.45)}
 /* ---- controls ---- */
-.bar{position:fixed;left:0;right:0;bottom:0;height:72px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 10px;box-sizing:border-box}
-.btn{box-sizing:border-box;min-width:44px;min-height:44px;padding:0 14px;background:rgba(255,235,190,.06);border:1px solid rgba(201,162,77,.5);border-radius:3px;color:#e8d4a0;font:600 12px var(--caps);letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
-.btn:hover:not(:disabled){background:rgba(255,235,190,.14)}
+.bar{position:fixed;left:0;right:0;bottom:0;height:72px;display:flex;align-items:center;justify-content:center;padding:0 10px;box-sizing:border-box}
+.cap{display:flex;align-items:center;height:46px;padding:0 4px;box-sizing:border-box;border-radius:23px;background:#2b1a10;border:1px solid #5a3a22;box-shadow:inset 0 1px 0 rgba(255,225,180,.07),0 6px 18px rgba(0,0,0,.5)}
+.btn,.locb{box-sizing:border-box;min-width:42px;height:38px;padding:0 16px;background:none;border:0;border-radius:19px;color:#dcc89c;font:500 16px/1 var(--body);letter-spacing:.04em;cursor:pointer;white-space:nowrap}
+.btn:hover:not(:disabled),.locb:hover{background:rgba(255,225,180,.09)}
+.is-open .when-open>*+*{position:relative}
+.is-open .when-open>*+*::before{content:"";position:absolute;left:0;top:13px;bottom:13px;width:1px;background:#5a3a22;pointer-events:none}
+.bmb{display:flex;align-items:center;justify-content:center;padding:0 14px}
+.bmb svg path{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round;transition:fill .2s,stroke .2s}
+.bmb.on svg path{fill:#b0432f;stroke:#b0432f}
 .btn:disabled{opacity:.35;cursor:default}
 .btn:focus-visible{outline:2px solid #f1d78f;outline-offset:3px}
 .count{box-sizing:border-box;min-width:92px;min-height:44px;padding:0 8px;background:none;border:0;border-bottom:1px dotted rgba(201,162,77,.55);border-radius:0;text-align:center;font:500 15px var(--body);color:#d9c58f;font-variant-numeric:oldstyle-nums;cursor:text;white-space:nowrap}
 .count:hover{color:#f1d78f}.count:focus-visible{outline:2px solid #f1d78f;outline-offset:3px}
 .count input{width:60px;background:rgba(255,235,190,.08);border:1px solid rgba(201,162,77,.6);border-radius:3px;color:#f4e5b8;font:500 15px var(--body);text-align:center;padding:6px 4px;outline:none}
 .count input::placeholder{color:rgba(217,197,143,.55)}
-.when-open{display:none}.is-open .when-open{display:flex;align-items:center;gap:8px}.is-open .when-closed{display:none}
+.when-open{display:none}.is-open .when-open{display:flex;align-items:center}.is-open .when-closed{display:none}
 .flow .tp .tq{text-indent:0;text-align:left;margin-top:0}
 
 /* page-turn shading */
@@ -185,24 +189,23 @@ body{background:radial-gradient(90% 70% at 50% 38%,#33241a 0%,#14100d 72%);color
 .stage.pos1 .rtail,.wrap.on3d .rtail{display:none}
 /* ---- location menu ---- */
 .loc{position:relative}
-.locb{box-sizing:border-box;min-width:150px;min-height:44px;padding:0 16px;display:flex;align-items:center;justify-content:center;gap:10px;background:rgba(255,235,190,.06);border:1px solid rgba(201,162,77,.5);border-radius:3px;color:#e8d4a0;font:600 12px var(--caps);letter-spacing:.16em;text-transform:uppercase;cursor:pointer;white-space:nowrap}
-.locb:hover{background:rgba(255,235,190,.14)}
+.locb{display:flex;align-items:center;justify-content:center;gap:9px;min-width:120px;font-size:16px}
 .locb:focus-visible{outline:2px solid #f1d78f;outline-offset:3px}
 .locb::after{content:"";width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-bottom:5px solid currentColor;opacity:.75;transition:transform .2s}
 .locb[aria-expanded=true]::after{transform:rotate(180deg)}
-.menu{position:absolute;left:50%;bottom:calc(100% + 12px);transform:translateX(-50%);min-width:252px;max-height:calc(100vh - 120px);overflow:auto;padding:6px;box-sizing:border-box;background:#1c140f;border:1px solid rgba(201,162,77,.55);border-radius:4px;box-shadow:0 14px 40px rgba(0,0,0,.6);z-index:30}
+.menu{position:absolute;left:50%;bottom:calc(100% + 12px);transform:translateX(-50%);min-width:252px;max-height:calc(100vh - 120px);overflow:auto;padding:6px;box-sizing:border-box;background:#2b1a10;border:1px solid #5a3a22;border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.6);z-index:30}
 .menu[hidden]{display:none}
-.menu button{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;min-height:44px;padding:0 14px;color:#e8d4a0;font:600 12px var(--caps);letter-spacing:.16em;text-transform:uppercase;cursor:pointer;border-radius:2px;white-space:nowrap}
+.menu button{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;min-height:44px;padding:0 14px;color:#e8d4a0;font:500 16px/1 var(--body);letter-spacing:.04em;cursor:pointer;border-radius:2px;white-space:nowrap}
 .menu button:hover{background:rgba(255,235,190,.1)}
 .menu button:focus-visible{outline:2px solid #f1d78f;outline-offset:-2px}
 .menu button.cur{color:#f7e9bf;background:rgba(201,162,77,.16)}
 .menu hr{border:0;border-top:1px solid rgba(201,162,77,.3);margin:6px 8px}
 .menu .mk{flex:none;width:7px;height:14px;background:#b0432f;clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);opacity:0}
 .menu button.has .mk,.menu button.mv .mk{opacity:1}
-.menu button.mv{letter-spacing:.1em;justify-content:flex-start}
-.toast{position:fixed;left:50%;bottom:84px;transform:translate(-50%,6px);padding:9px 16px;background:rgba(28,20,15,.94);border:1px solid rgba(201,162,77,.5);border-radius:3px;color:#e8d4a0;font:600 11px var(--caps);letter-spacing:.2em;text-transform:uppercase;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:40;white-space:nowrap}
+.menu button.mv{justify-content:flex-start}
+.toast{position:fixed;left:50%;bottom:84px;transform:translate(-50%,6px);padding:9px 16px;background:rgba(28,20,15,.94);border:1px solid rgba(201,162,77,.5);border-radius:3px;color:#e8d4a0;font:500 15px/1 var(--body);letter-spacing:.04em;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:40;white-space:nowrap}
 .toast.on{opacity:1;transform:translate(-50%,0)}
-@media (max-width:380px){.locb{min-width:124px;padding:0 10px}.btn{padding:0 10px}}
+@media (max-width:380px){.locb{min-width:96px;padding:0 10px}.btn{padding:0 9px;min-width:38px}}
 
 /* keep every leaf on its own compositor layer so nothing is re-rasterised (and nudged) when a turn ends */
 
@@ -210,6 +213,7 @@ body{background:radial-gradient(90% 70% at 50% 38%,#33241a 0%,#14100d 72%);color
 /* blank pages at the back: the last one carries the copyright notice at its foot */
 .endpg{position:absolute;left:0;right:0;bottom:calc(var(--u)*15.5);text-align:center;font:400 calc(var(--u)*3.3)/1.5 var(--body);letter-spacing:.1em;font-variant:small-caps;color:#5e3a22;opacity:.75;text-shadow:none;z-index:2}
 .endpg p{margin:0}
+#prev,#next{font-size:24px;padding:0 14px;padding-bottom:3px}
 </style>
 </head>
 <body>
@@ -445,15 +449,18 @@ body{background:radial-gradient(90% 70% at 50% 38%,#33241a 0%,#14100d 72%);color
   </div>
 </div>
 <nav class="bar" id="bar" aria-label="Book controls">
-  <div class="when-closed"><button class="btn" id="open" type="button">Open the book</button></div>
-  <div class="when-open">
-    <button class="btn" id="prev" type="button" aria-label="Previous page">&lsaquo;</button>
-    <div class="loc" id="loc">
-      <button class="locb" id="locb" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="menu"><span id="locl">Title</span></button>
-      <div class="menu" id="menu" role="menu" aria-label="Go to" hidden></div>
+  <div class="cap">
+    <div class="when-closed"><button class="btn" id="open" type="button">Open</button></div>
+    <div class="when-open">
+      <button class="btn" id="prev" type="button" aria-label="Previous page">&lsaquo;</button>
+      <button class="btn" id="close" type="button">Close</button>
+      <div class="loc" id="loc">
+        <button class="locb" id="locb" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="menu"><span id="locl">Title</span></button>
+        <div class="menu" id="menu" role="menu" aria-label="Go to" hidden></div>
+      </div>
+      <button class="btn bmb" id="bmb" type="button" aria-pressed="false" aria-label="Bookmark this page"><svg viewBox="0 0 14 20" width="14" height="20" aria-hidden="true"><path d="M2 1.5h10v17l-5-4-5 4z"/></svg></button>
+      <button class="btn" id="next" type="button" aria-label="Next page">&rsaquo;</button>
     </div>
-    <button class="btn" id="close" type="button">Close</button>
-    <button class="btn" id="next" type="button" aria-label="Next page">&rsaquo;</button>
   </div>
 </nav>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>

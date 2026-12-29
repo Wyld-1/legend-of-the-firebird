@@ -2,7 +2,7 @@
 'use strict';
 var $=function(s){return document.querySelector(s)};
 var wrap=$('#wrap'),stage=$('#stage'),leavesEl=$('#leaves'),meas=$('#meas'),flowM=$('#flow'),bar=$('#bar'),
-    bPrev=$('#prev'),bNext=$('#next'),locb=$('#locb'),locl=$('#locl'),menu=$('#menu'),rtail=$('#rtail'),toastEl=$('#toast');
+    bPrev=$('#prev'),bNext=$('#next'),locb=$('#locb'),locl=$('#locl'),menu=$('#menu'),rtail=$('#rtail'),bmb=$('#bmb'),toastEl=$('#toast');
 var NIGHTS=['Night I','Night II','Night III','Night IV','Night V'];
 var LM=[],bm=0,bmN=0,menuOpen=false,toastT=0;
 var has3d=false,W=0,N=0,Np=0,Lk=0,maxPos=0,starts=[],spread=false,pos=0,leaves={},tpl=null,busy=false,state='closed',stageW=0;
@@ -339,12 +339,10 @@ function buildMenu(){
     var s=document.createElement('span');s.textContent=m.n;var k=document.createElement('span');k.className='mk';k.setAttribute('aria-hidden','true');
     b.appendChild(s);b.appendChild(k);menu.appendChild(b);
   });
-  menu.appendChild(document.createElement('hr'));
-  var mv=document.createElement('button');mv.type='button';mv.setAttribute('role','menuitem');mv.className='mv';mv.id='mvhere';
-  var mk=document.createElement('span');mk.className='mk';mk.setAttribute('aria-hidden','true');var ml=document.createElement('span');ml.textContent='Move bookmark here';
-  mv.appendChild(mk);mv.appendChild(ml);menu.appendChild(mv);
 }
+function bookmarkHere(){var pg=posToPage();if(state!=='open'||pg<0)return false;return bm===pg||(spread&&pg+1<N&&bm===pg+1);}
 function refreshMenu(){
+  var on=bookmarkHere();bmb.classList.toggle('on',on);bmb.setAttribute('aria-pressed',on?'true':'false');bmb.setAttribute('aria-label',on?'Bookmark is on this page':'Bookmark this page');
   if(!menu.firstChild)return;
   var cur=state==='open'?curLM():-1,has=lmIndex(bm),items=menu.querySelectorAll('button[data-i]');
   for(var i=0;i<items.length;i++){items[i].classList.toggle('cur',i===cur);items[i].classList.toggle('has',i===has);}
@@ -367,6 +365,7 @@ function moveHere(){
 }
 
 /* ---------- wiring ---------- */
+bmb.addEventListener('click',function(){if(bookmarkHere())toast('Bookmark is on this page');else moveHere();});
 locb.addEventListener('click',function(){if(menuOpen)closeMenu();else openMenu();});
 menu.addEventListener('click',function(e){
   var t=e.target.closest('button');if(!t)return;
